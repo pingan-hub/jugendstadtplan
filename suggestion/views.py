@@ -7,8 +7,8 @@ from .forms import LocationForm
 def index(request: HttpRequest) -> HttpResponse:
     """
     This returns a page with the form to suggest a new location, if the given
-    request is a 'GET', and it saves the given suggestion to the database and
-    returns to the map view, if the request is a 'POST'.
+    request is a 'GET' or a suggestion needs corrections. Valid suggestions
+    are saved before redirecting to the map.
 
     :param request: The HTTP request by which the view is requested.
     :type request: HttpRequest
@@ -22,11 +22,12 @@ def index(request: HttpRequest) -> HttpResponse:
         form = LocationForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-        return redirect('/map')
-    # if the request is a 'GET'
-    form = LocationForm()
-    form.fields['latitude'].initial = lat
-    form.fields['longitude'].initial = lng
+            return redirect('/map')
+        # Show the coordinate fields if a hidden map value needs correction.
+        if 'latitude' in form.errors or 'longitude' in form.errors:
+            lat = lng = None
+    else:
+        form = LocationForm(initial={'latitude': lat, 'longitude': lng})
     context = {'lat': lat,
                'lng': lng,
                'form': form}
