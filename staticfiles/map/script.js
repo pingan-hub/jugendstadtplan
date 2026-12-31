@@ -1,8 +1,12 @@
 var map;
 function setup_map(viewpoint = [54.08950301403954, 13.40512275695801], zoom = 14) {
     map = L.map('map', {zoomControl: false}).setView(viewpoint, zoom);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    L.tileLayer('https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende (<a href="https://opendatacommons.org/licenses/odbl/index.html">ODbL</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>), <a href="https://openstreetmap.org/fixthemap">mitmachen</a>',
+        reffererPolicy: 'origin',
+        headers: {
+            'User-Agent': 'jugendstadtplan'
+        }
     }).addTo(map);
 
     L.control.zoom({position:'bottomright'}).addTo(map);
