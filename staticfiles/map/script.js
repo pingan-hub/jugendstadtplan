@@ -17,7 +17,7 @@ var popup = L.popup();
 function onMapClick(e) {
     popup
         .setLatLng(e.latlng)
-        .setContent("<a href=\"/suggestion/?lat=" + e.latlng.lat + "&lng=" + e.latlng.lng + "\">Hier einen neuen Ort vorschlagen</a>")
+        .setContent("<a class=\"btn btn-primary btn-sm\" href=\"/suggestion/?lat=" + e.latlng.lat + "&lng=" + e.latlng.lng + "\">Hier einen neuen Ort vorschlagen</a>")
         .openOn(map);
 }
 

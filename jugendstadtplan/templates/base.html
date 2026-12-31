@@ -15,6 +15,7 @@
 	<script src="{% static 'leaflet/leaflet.js' %}"></script>
 	<!-- Font -->
 	<link rel="stylesheet" href="{% static 'fonts/style.css' %}">
+	{% block head %}{% endblock %}
 </head>
 <body>
 	<div class="container" style="position:{% block navbar_position %}relative{% endblock %};z-index:999;background:white">
