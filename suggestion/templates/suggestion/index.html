@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% load	widget_tweaks %}
+{% load static %}
 {% block title %}Neuen Ort vorschlagen{% endblock %}
 
 {% block content %}
+<script src="{% static 'tag_input.js' %}"></script>
 <div class="container py-2">
 	<div class="columns">
 		<div class="column col-7 col-xl-8 col-lg-9 col-md-10 col-xs-12 col-sm-12 col-mx-auto">
